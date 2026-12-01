@@ -36,6 +36,7 @@ import sqlite3
 import time
 from contextlib import contextmanager
 from typing import Optional
+from urllib.parse import urljoin
 
 import numpy as np
 import pandas as pd
@@ -127,6 +128,13 @@ def navegador_real(*, chromium: bool = False):
             browser.close()
 
 
+def _url_absoluta(href: Optional[str]) -> Optional[str]:
+    """Em dez/2026 o UFCStats passou a servir links RELATIVOS
+    ("/event-details/..."). Sem dominio o navegador recusa a URL e ela nunca
+    bate com as URLs absolutas ja gravadas na base. urljoin aceita os dois."""
+    return urljoin(BASE_URL + "/", href) if href else href
+
+
 def _get_soup(url: str) -> Optional[BeautifulSoup]:
     """Baixa uma URL e devolve o HTML parseado. Retorna None em erro (nao derruba o scraping inteiro)."""
     if _SOUP_FETCHER is not None:
@@ -154,7 +162,7 @@ def list_event_urls() -> list[str]:
     for row in soup.select("tr.b-statistics__table-row"):
         link = row.select_one("a.b-link")
         if link and link.get("href"):
-            urls.append(link["href"])
+            urls.append(_url_absoluta(link["href"]))
     return list(reversed(urls))  # mais antigo primeiro, ajuda a retomar/debugar
 
 
@@ -181,7 +189,8 @@ def scrape_event(event_url: str) -> list[dict]:
     fights = []
     for row in soup.select("tr.b-fight-details__table-row"):
         fight_link_tag = row.select_one("a.b-flag") or row.select_one("a[href*='fight-details']")
-        fight_url = fight_link_tag["href"] if fight_link_tag and fight_link_tag.get("href") else None
+        fight_url = (_url_absoluta(fight_link_tag["href"])
+                     if fight_link_tag and fight_link_tag.get("href") else None)
 
         cols = row.select("td.b-fight-details__table-col")
         if len(cols) < 10:
@@ -191,7 +200,7 @@ def scrape_event(event_url: str) -> list[dict]:
         fighter_names = [a.get_text(strip=True) for a in fighter_links]
         if len(fighter_names) != 2:
             continue
-        fighter_urls = [a.get("href") for a in fighter_links]
+        fighter_urls = [_url_absoluta(a.get("href")) for a in fighter_links]
 
         weight_class = cols[6].get_text(strip=True)
         method = cols[7].get_text(" ", strip=True)
@@ -317,7 +326,7 @@ def list_fighter_urls() -> list[str]:
         if soup is None:
             continue
         for link in soup.select("a.b-link.b-link_style_black"):
-            href = link.get("href")
+            href = _url_absoluta(link.get("href"))
             if href and href not in urls:
                 urls.append(href)
     return urls
