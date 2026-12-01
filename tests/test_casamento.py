@@ -216,6 +216,12 @@ class TestNomesDoEnsaioReal:
         ("Charles Radtke", "Charlie Radtke"),
         ("Asu Almabayev", "Asu Almabaev"),
         ("Dan Hooker", "Daniel Hooker"),
+        ("Ian Machado Garry", "Ian Garry"),
+        ("Hecher Sosa", "Enrique Hecher Sosa"),
+        ("Elves Brener", "Elves Brenner"),
+        ("JunYong Park", "Jun Yong Park"),
+        ("Marco Tulio", "Marco Tulio Silva"),
+        ("Mahammadali Osmanli", "Mehemmedeli Osmanli"),
     ])
     def test_alias_confirmado_preserva_o_outro_lado(self, nosso, fonte):
         c = cs.casar(nosso, "Oponente", [_ev("e1", DATA, fonte, "Oponente")],

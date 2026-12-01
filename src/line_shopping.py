@@ -142,6 +142,16 @@ APELIDOS_API = {
     # do UFCStats (cbf69fa846c7e3ee).
     "Asu Almabayev": "Asu Almabaev",      # transliteracao
     "Dan Hooker": "Daniel Hooker",        # diminutivo
+    # Conferidos no corpo f91d20bc4e8d0840 (01/12/2026): a API lista estes
+    # nomes em 05/12 contra os MESMOS adversarios do card do UFCStats
+    # (a1bf037613180253). Sem o alias, "Marco Tulio Silva" era ajustado por
+    # aproximacao para "Marcus Silveira" -- OUTRO lutador.
+    "Ian Machado Garry": "Ian Garry",            # nome do meio omitido
+    "Hecher Sosa": "Enrique Hecher Sosa",        # primeiro nome a mais
+    "Elves Brener": "Elves Brenner",             # grafia
+    "JunYong Park": "Jun Yong Park",             # romanizacao partida
+    "Marco Tulio": "Marco Tulio Silva",          # sobrenome a mais
+    "Mahammadali Osmanli": "Mehemmedeli Osmanli",  # transliteracao
 }
 
 
