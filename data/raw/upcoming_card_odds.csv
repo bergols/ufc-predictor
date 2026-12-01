@@ -1,12 +1,14 @@
 fighter_a,fighter_b,odds_a_decimal,odds_b_decimal,fonte,n_casas,ref_mediana,odds_a_tp,odds_b_tp,ref_tp_a,ref_tp_b,ref_tp
-Jiri Prochazka,Navajo Stirling,2.3,1.62,ambas,29,461ea91bcd17b0a8,2.19,1.68,105bc2c48884b4dc,fe53013a1a69a0d0,105bc2c48884b4dc
-Aljamain Sterling,Kevin Vallejos,2.08,1.745,ambas,28,efae68b395feeb88,2.11,1.75,b421cf1cfa2e1c11,ae5d618aa84b01ba,b421cf1cfa2e1c11
-Dan Hooker,Brian Ortega,1.52,2.5,ambas,28,fff566e42a1454d6,1.56,2.47,00fcb0b0b5390c64,4a9d59d449f6beb0,00fcb0b0b5390c64
-Kyoji Horiguchi,Asu Almabayev,1.5,2.6,ambas,26,1d8da475b7a37c31,1.52,2.61,a86febf4029bd5bf,67d22bd6f442a737,a86febf4029bd5bf
-Jared Cannonier,Ikram Aliskerov,3.35,1.32,ambas,30,febcc72ce795721c,3.49,1.31,6e45cce7d72a1324,d8f649b4e8f6006f,6e45cce7d72a1324
-Aleksandre Topuria,Santiago Luna,1.33,3.24,ambas,25,7b7d90b7da3704a3,1.41,2.81,ba56dc8ccc47e75e,f366874be8bd3077,ba56dc8ccc47e75e
-Shamil Gaziev,Tallison Teixeira,1.5,2.63,ambas,23,f911d75d594aa201,1.46,2.57,a80c92bbc271dfcd,9f69c7741f933d28,a80c92bbc271dfcd
-Amir Albazi,Alessandro Costa,1.83,1.94,ambas,27,e7f24c07b5129c0f,1.95,1.81,df4fe49303cf6561,a6bcfc1c9a200704,df4fe49303cf6561
-Jake Matthews,Tahir Abdullayev,1.38,2.95,ambas,27,a78796076a21e92c,1.45,2.66,8b53b4b5b82aa83c,2cb5ec73fd7b1883,8b53b4b5b82aa83c
-Nikolas Motta,Dom Mar Fan,2.26,1.62,ambas,25,27a5c39fa7761777,2.15,1.66,bc137c8dcae10b66,67ab92a837d851ea,bc137c8dcae10b66
-Diyar Nurgozhay,Alik Lorenz,1.38,3.0,ambas,25,33f17851f9c44f8d,1.34,3.04,a2d7360decebbe23,ee3ca934196bf7ad,a2d7360decebbe23
+Israel Adesanya,Shara Magomedov,1.6,2.35,ambas,27,d32ac0d42d12735b,1.62,2.26,bf3db970a62d95bd,54567db34d648c58,bf3db970a62d95bd
+Ian Machado Garry,Yaroslav Amosov,1.565,2.445,ambas,28,acf7714dc1b6cb56,1.65,2.22,61b75b5d4206542e,62cd85d3555c5f79,61b75b5d4206542e
+Luke Riley,Gabriel Santos,1.73,2.1,ambas,29,0538eb8f79eb1e57,1.69,2.02,072ee3889c2ead28,6c2ee708d6c237ae,072ee3889c2ead28
+Levan Chokheli,Islam Dulatov,2.385,1.57,ambas,28,f0796c015796db62,2.23,1.55,14620daa0d94f302,2ecd31a538053abe,14620daa0d94f302
+Mairon Santos,Akbar Abdullaev,3.45,1.31,ambas,29,830e0db7fd31947f,3.14,1.3,2662dd1cb59afa33,bcb3d0753dfa2750,2662dd1cb59afa33
+Magomed Tuchalov,Ion Cutelaba,1.52,2.5,ambas,30,02406f83eb482dbd,1.53,2.29,edc4a4e253035b4d,e4cd1038ff2a294b,edc4a4e253035b4d
+Uran Satybaldiev,Ivan Gnizditskiy,1.67,2.16,ambas,27,87a973513674d60c,1.77,1.9,369ba4fd4645145c,daeea9b3f2be3b9f,369ba4fd4645145c
+Abdul Hussein,Hecher Sosa,1.54,2.465,ambas,26,665eef00bdd38259,1.51,2.35,ba39dfcb2e68d68f,231032217df98b10,ba39dfcb2e68d68f
+Mateusz Rebecki,Elves Brener,1.75,2.08,ambas,23,77418439ebd81803,1.66,2.06,10676b51b99ce8d2,31689bec52060eed,10676b51b99ce8d2
+Modestino Rodrigues,Matthieu Duclos,2.09,1.755,ambas,18,182b9099c2120c97,1.97,1.7,6d55777eaf095baf,81410130364a18da,6d55777eaf095baf
+Bruno Silva,Jafel Filho,2.1,1.73,ambas,27,,2.07,1.66,ba2f36f8cf84665c,2e5b4c1a2ea285f3,ba2f36f8cf84665c
+Pavel Andrusca,Mahammadali Osmanli,1.72,2.13,ambas,25,e43feced03aab0c2,1.66,2.07,96ee75ec0e3539e0,ae8922b26cd1e4af,96ee75ec0e3539e0
+Marco Tulio,JunYong Park,1.56,2.415,ambas,26,6f8c54658f649e3b,,,,,
