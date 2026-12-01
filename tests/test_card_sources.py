@@ -115,3 +115,25 @@ class TestIdentidadeDoEnsaioReal:
                _api("Macy Chiasson", "Bia Mesquita")]
         card = unir([("Macy Chiasson", "Bia Mesquita")], api, DATA)
         assert all(c.fonte != "ambas" for c in card)
+
+
+class TestLinkDoEventoNoUfcstats:
+    """Em dez/2026 o UFCStats trocou o link absoluto do evento por relativo.
+    Sem montar a URL completa, o navegador recusa o caminho e o card nao e lido."""
+
+    @pytest.mark.parametrize("href", [
+        "/event-details/a1bf037613180253",
+        "http://ufcstats.com/event-details/a1bf037613180253",
+    ])
+    def test_url_do_evento_sai_absoluta(self, href):
+        from bs4 import BeautifulSoup
+
+        from src.card_sources import _eventos_futuros
+        html = ('<table><tr class="b-statistics__table-row"><td>'
+                f'<a class="b-link" href="{href}">UFC Fight Night: Teste</a>'
+                '<span class="b-statistics__date">December 05, 2026</span>'
+                '</td></tr></table>')
+        ev = _eventos_futuros(BeautifulSoup(html, "html.parser"))
+        assert ev == [{"nome": "UFC Fight Night: Teste",
+                       "url": "http://ufcstats.com/event-details/a1bf037613180253",
+                       "data": __import__("datetime").date(2026, 12, 5)}]

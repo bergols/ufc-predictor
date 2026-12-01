@@ -38,6 +38,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urljoin
 
 import config
 
@@ -80,8 +81,11 @@ def _eventos_futuros(soup) -> list[dict]:
             quando = datetime.strptime(texto, "%B %d, %Y").date()
         except ValueError:
             quando = None
+        # Em dez/2026 o UFCStats passou a usar link RELATIVO
+        # ("/event-details/..."); o navegador nao abre caminho sem dominio.
+        # urljoin resolve os dois formatos contra a pagina de origem.
         eventos.append({"nome": link.get_text(strip=True),
-                        "url": link["href"], "data": quando})
+                        "url": urljoin(URL_UPCOMING, link["href"]), "data": quando})
     return eventos
 
 
