@@ -279,6 +279,49 @@ def preencher_event_uid(history_df: pd.DataFrame,
     return out
 
 
+_COLUNAS_IDENTIDADE = ("event_uid", "fight_uid", "uid_origem", "estado_resultado")
+
+
+def gravar_identidade(datas, history_csv=None) -> int:
+    """
+    Grava no historico a identidade (event_uid, fight_uid, uid_origem e
+    estado_resultado) das linhas das `datas` pedidas, a partir da base.
+
+    E o passo do fechamento que ficou de fora em 21/11: o ciclo fechava o
+    evento com vencedor e deixava a linha sem ID, e so a suite acusava,
+    semanas depois. Restrito as datas fechadas (o resto do historico nao e
+    tocado) e so preenche celula vazia -- identidade resolvida nao muda.
+    Devolve quantas celulas gravou; 0 nao reescreve o arquivo.
+    """
+    from pathlib import Path
+
+    from src.persistencia import gravar_atomico, trava
+    from src.prediction_history import _load_raw
+
+    path = Path(history_csv or config.PREDICTION_HISTORY_CSV)
+    alvo = {str(d)[:10] for d in datas}
+    if not alvo or not path.exists():
+        return 0
+    with trava(path):
+        df = _load_raw(path)
+        mask = df["event_date"].astype(str).str[:10].isin(alvo)
+        if not mask.any():
+            return 0
+        novo = preencher_event_uid(preencher(df[mask]))
+        n = 0
+        for col in _COLUNAS_IDENTIDADE:
+            df[col] = df[col].astype("object")
+            vazio = df.loc[mask, col].isna() & novo[col].notna()
+            idx = vazio[vazio].index
+            df.loc[idx, col] = novo.loc[idx, col]
+            n += len(idx)
+        if n:
+            gravar_atomico(path, lambda tmp: df.to_csv(tmp, index=False))
+    logger.info("identidade gravada no historico: %d celula(s) em %s.",
+                n, ", ".join(sorted(alvo)))
+    return n
+
+
 def identificacao_inequivoca(row) -> bool:
     """
     Esta linha pode entrar em operacao que exija identidade INEQUIVOCA?

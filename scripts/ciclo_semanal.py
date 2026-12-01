@@ -246,7 +246,12 @@ def main() -> int:
         logger.info("=== Regenerando o relatório para sincronizar o histórico ===")
         publish(str(config.UPCOMING_CARD_CSV), atual["nome"], event_date=atual["data"],
                 no_push=True, sharp=False)
-        _git("add", "data/odds_template.csv")
+        # Depois do publish, que e quem sincroniza o vencedor no historico.
+        # Sem isto o 21/11 fechou sem event_uid/fight_uid e so a suite
+        # acusou, com o card seguinte ja registrado em cima.
+        from src.identidade import gravar_identidade
+        gravar_identidade([d for d, _ in fechou])
+        _git("add", "data/odds_template.csv", "data/prediction_history.csv")
         _git("commit", "-m", "Fecha o(s) evento(s): "
              + ", ".join(f"{n} ({d})" for d, n in fechou))
 
