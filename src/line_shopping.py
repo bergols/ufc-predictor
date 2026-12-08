@@ -152,6 +152,10 @@ APELIDOS_API = {
     "JunYong Park": "Jun Yong Park",             # romanizacao partida
     "Marco Tulio": "Marco Tulio Silva",          # sobrenome a mais
     "Mahammadali Osmanli": "Mehemmedeli Osmanli",  # transliteracao
+    # 03/12/2026: o UFCStats passou a grafar o sobrenome composto; a API
+    # manteve "Matthieu Duclos", contra o MESMO Modestino Rodrigues em 05/12.
+    # Sem o alias a luta saia duas vezes (so_ufcstats e so_api, lados invertidos).
+    "Matthieu Letho-Duclos": "Matthieu Duclos",
 }
 
 

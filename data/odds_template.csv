@@ -206,40 +206,42 @@ fight_id,event_name,event_date,fighter_a,fighter_b,odds_a_decimal,odds_b_decimal
 ,UFC Fight Night: Cortes Acosta vs Walker,2026-11-07,Austin Bashi,Carlos Calderon,1.21,4.35,Austin Bashi
 ,UFC Fight Night: Cortes Acosta vs Walker,2026-11-07,Mantas Kondratavicius,Andre Petroski,1.33,3.35,Andre Petroski
 ,UFC Fight Night: Cortes Acosta vs Walker,2026-11-07,Jonny Parsons,Jose Souza,2.9,1.42,Jose Souza
-,UFC 334: Gane vs Hokit,2026-11-14,Ciryl Gane,Josh Hokit,1.500,2.600,Ciryl Gane
-,UFC 334: Gane vs Hokit,2026-11-14,Kayla Harrison,Amanda Nunes,1.520,2.550,Kayla Harrison
-,UFC 334: Gane vs Hokit,2026-11-14,Caio Borralho,Yousri Belgaroui,1.610,2.310,Caio Borralho
-,UFC 334: Gane vs Hokit,2026-11-14,Uros Medic,Kevin Holland,1.650,2.250,
-,UFC 334: Gane vs Hokit,2026-11-14,Bilal Hasan,Luis Gurule,1.090,7.300,Luis Gurule
-,UFC 334: Gane vs Hokit,2026-11-14,Stephen Thompson,Charles Radtke,1.620,2.300,Stephen Thompson
-,UFC 334: Gane vs Hokit,2026-11-14,Drew Dober,Chris Duncan,2.300,1.610,Chris Duncan
-,UFC 334: Gane vs Hokit,2026-11-14,Jim Miller,Terrance McKinney,2.630,1.490,Terrance McKinney
-,UFC 334: Gane vs Hokit,2026-11-14,Donte Johnson,Cesar Almeida,1.580,2.380,Cesar Almeida
-,UFC 334: Gane vs Hokit,2026-11-14,Jared Gordon,Melquizael Costa,3.800,1.250,Melquizael Costa
-,UFC 334: Gane vs Hokit,2026-11-14,Alatengheili,Juan Diaz,3.510,1.290,Juan Diaz
-,UFC 334: Gane vs Hokit,2026-11-14,Evan Elder,Samuel Sanches,1.980,1.810,Evan Elder
-,UFC 334: Gane vs Hokit,2026-11-14,Macy Chiasson,Bia Mesquita,3.100,1.360,Bia Mesquita
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Jiri Prochazka,Navajo Stirling,2.210,1.640,Navajo Stirling
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Aljamain Sterling,Kevin Vallejos,2.100,1.730,Kevin Vallejos
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Jared Cannonier,Ikram Aliskerov,3.600,1.270,Ikram Aliskerov
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Aleksandre Topuria,Santiago Luna,1.400,2.950,Santiago Luna
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Shamil Gaziev,Tallison Teixeira,1.435,2.800,Tallison Teixeira
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Amir Albazi,Alessandro Costa,2.100,1.730,Amir Albazi
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Jake Matthews,Tahir Abdullayev,1.570,2.390,Tahir Abdullayev
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Nikolas Motta,Dom Mar Fan,2.250,1.630,Dom Mar Fan
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Diyar Nurgozhay,Alik Lorenz,1.380,3.050,Diyar Nurgozhay
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Kyoji Horiguchi,Asu Almabayev,1.480,2.600,Kyoji Horiguchi
-,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Dan Hooker,Brian Ortega,1.600,2.260,Dan Hooker
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Israel Adesanya,Shara Magomedov,1.600,2.350,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Ian Machado Garry,Yaroslav Amosov,1.565,2.445,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Luke Riley,Gabriel Santos,1.730,2.100,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Levan Chokheli,Islam Dulatov,2.385,1.570,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Mairon Santos,Akbar Abdullaev,3.450,1.310,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Magomed Tuchalov,Ion Cutelaba,1.520,2.500,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Uran Satybaldiev,Ivan Gnizditskiy,1.670,2.160,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Abdul Hussein,Hecher Sosa,1.540,2.465,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Mateusz Rebecki,Elves Brener,1.750,2.080,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Modestino Rodrigues,Matthieu Duclos,2.090,1.755,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Bruno Silva,Jafel Filho,2.100,1.730,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Pavel Andrusca,Mahammadali Osmanli,1.720,2.130,
-,UFC Fight Night: Adesanya vs Magomedov,2026-12-05,Marco Tulio,JunYong Park,1.560,2.415,
+,UFC 334: Gane vs Hokit,2026-11-14,Ciryl Gane,Josh Hokit,1.5,2.6,Ciryl Gane
+,UFC 334: Gane vs Hokit,2026-11-14,Kayla Harrison,Amanda Nunes,1.52,2.55,Kayla Harrison
+,UFC 334: Gane vs Hokit,2026-11-14,Caio Borralho,Yousri Belgaroui,1.61,2.31,Caio Borralho
+,UFC 334: Gane vs Hokit,2026-11-14,Uros Medic,Kevin Holland,1.65,2.25,
+,UFC 334: Gane vs Hokit,2026-11-14,Bilal Hasan,Luis Gurule,1.09,7.3,Luis Gurule
+,UFC 334: Gane vs Hokit,2026-11-14,Stephen Thompson,Charles Radtke,1.62,2.3,Stephen Thompson
+,UFC 334: Gane vs Hokit,2026-11-14,Drew Dober,Chris Duncan,2.3,1.61,Chris Duncan
+,UFC 334: Gane vs Hokit,2026-11-14,Jim Miller,Terrance McKinney,2.63,1.49,Terrance McKinney
+,UFC 334: Gane vs Hokit,2026-11-14,Donte Johnson,Cesar Almeida,1.58,2.38,Cesar Almeida
+,UFC 334: Gane vs Hokit,2026-11-14,Jared Gordon,Melquizael Costa,3.8,1.25,Melquizael Costa
+,UFC 334: Gane vs Hokit,2026-11-14,Alatengheili,Juan Diaz,3.51,1.29,Juan Diaz
+,UFC 334: Gane vs Hokit,2026-11-14,Evan Elder,Samuel Sanches,1.98,1.81,Evan Elder
+,UFC 334: Gane vs Hokit,2026-11-14,Macy Chiasson,Bia Mesquita,3.1,1.36,Bia Mesquita
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Jiri Prochazka,Navajo Stirling,2.21,1.64,Navajo Stirling
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Aljamain Sterling,Kevin Vallejos,2.1,1.73,Kevin Vallejos
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Jared Cannonier,Ikram Aliskerov,3.6,1.27,Ikram Aliskerov
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Aleksandre Topuria,Santiago Luna,1.4,2.95,Santiago Luna
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Shamil Gaziev,Tallison Teixeira,1.435,2.8,Tallison Teixeira
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Amir Albazi,Alessandro Costa,2.1,1.73,Amir Albazi
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Jake Matthews,Tahir Abdullayev,1.57,2.39,Tahir Abdullayev
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Nikolas Motta,Dom Mar Fan,2.25,1.63,Dom Mar Fan
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Diyar Nurgozhay,Alik Lorenz,1.38,3.05,Diyar Nurgozhay
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Kyoji Horiguchi,Asu Almabayev,1.48,2.6,Kyoji Horiguchi
+,UFC Fight Night: Prochazka vs Stirling,2026-11-21,Dan Hooker,Brian Ortega,1.6,2.26,Dan Hooker
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Israel Adesanya,Shara Magomedov,1.6,2.35,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Ian Machado Garry,Yaroslav Amosov,1.565,2.445,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Luke Riley,Gabriel Santos,1.73,2.1,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Levan Chokheli,Islam Dulatov,2.385,1.57,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Mairon Santos,Akbar Abdullaev,3.45,1.31,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Magomed Tuchalov,Ion Cutelaba,1.52,2.5,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Uran Satybaldiev,Ivan Gnizditskiy,1.67,2.16,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Abdul Hussein,Hecher Sosa,1.54,2.465,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Mateusz Rebecki,Elves Brener,1.75,2.08,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Modestino Rodrigues,Matthieu Duclos,2.09,1.755,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Bruno Silva,Jafel Filho,2.1,1.73,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Pavel Andrusca,Mahammadali Osmanli,1.72,2.13,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Marco Tulio,JunYong Park,1.56,2.415,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Israel Adesanya,Roman Kopylov,1.61,2.28,
+,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Anvarbek Daniyalbekov,Robert Bryczek,1.34,3.15,
