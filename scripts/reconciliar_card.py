@@ -135,6 +135,33 @@ def _relatorio(itens: list[Item], evento: str, data: str) -> None:
             print(f"  {s:26} {n}")
 
 
+def card_para_reconciliar(event_date: str, hoje=None) -> dict:
+    """
+    {"nome", "data", "lutas"} do card contra o qual reconciliar.
+
+    Evento futuro: a lista de proximos do UFCStats (rede). Evento que JA
+    passou nao esta mais nessa lista -- em 08/12 o 05/12 sumiu dela e o
+    script quebrava exatamente quando o fechamento precisava da luta
+    retirada marcada. Ai a fonte e a base (o que de fato aconteceu): luta
+    cancelada nao esta nela e sai como retirada.
+    """
+    from datetime import date
+
+    hoje = hoje or date.today()
+    if date.fromisoformat(event_date) >= hoje:
+        from src import card_sources
+        return card_sources.card_do_ufcstats(event_date)
+    b = pd.read_csv(config.RAW_FIGHTS_CSV,
+                    usecols=["event_name", "event_date", "fighter_1", "fighter_2"])
+    d = b[b["event_date"].astype(str).str[:10] == event_date]
+    if d.empty:
+        raise RuntimeError(f"o evento de {event_date} ja passou e ainda nao esta na "
+                           "base -- rode a coleta (--source github-mirror --fill-gap)")
+    nomes = d["event_name"].dropna().unique()
+    return {"nome": str(nomes[0]) if len(nomes) else event_date, "data": event_date,
+            "lutas": list(zip(d["fighter_1"], d["fighter_2"]))}
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Reconcilia card registrado x UFCStats.")
     p.add_argument("--event-date", required=True)
@@ -142,10 +169,7 @@ def main() -> int:
                    help="Escreve as correcoes no historico (padrao: so relata)")
     args = p.parse_args()
 
-    from src.card_sources import card_do_ufcstats
-    from src.prediction_history import _load_raw
-
-    ufc = card_do_ufcstats(args.event_date)     # rede: fora da trava
+    ufc = card_para_reconciliar(args.event_date)     # rede: fora da trava
     # historico E template lidos, alterados e gravados sob a mesma trava
     # entre processos (CHAOS D2): sem ela a captura horaria perdia o que
     # esta correcao gravava, ou o contrario.
@@ -164,6 +188,18 @@ def _reconciliar_sob_trava(args, ufc) -> int:
 
     itens = reconciliar(reg, ufc["lutas"])
     _relatorio(itens, ufc["nome"], args.event_date)
+
+    # Um titulo por data: o das lutas que continuam no card vale tambem para
+    # a retirada, senao o mesmo evento vira dois agrupamentos (07/nov e 05/dez).
+    confirmadas = {_chave(i.fighter_a, i.fighter_b) for i in itens
+                   if i.situacao in (CONFIRMADO, DUPLICATA)}
+    tit = reg[reg.apply(lambda r: _chave(r["fighter_a"], r["fighter_b"]) in confirmadas,
+                        axis=1)]["event_name"].dropna()
+    titulo = tit.mode().iloc[0] if not tit.empty else None
+    if titulo:
+        n = int((reg["event_name"] != titulo).sum())
+        logger.info("Titulo da data: %r (%d linha(s) do historico com outro titulo).",
+                    titulo, n)
 
     div = [i for i in itens if i.situacao == DIVERGENCIA]
     if div:
@@ -221,6 +257,8 @@ def _reconciliar_sob_trava(args, ufc) -> int:
     from src.identidade import AGUARDANDO
     massa = (out["event_date"] == args.event_date) & out["estado_resultado"].isna()
     out.loc[massa, "estado_resultado"] = AGUARDANDO
+    if titulo:
+        out.loc[out["event_date"] == args.event_date, "event_name"] = titulo
 
     gravar_atomico(config.PREDICTION_HISTORY_CSV, lambda tmp: out.to_csv(tmp, index=False))
     logger.info("Historico: %d -> %d linhas.", len(h), len(out))
@@ -234,12 +272,15 @@ def _reconciliar_sob_trava(args, ufc) -> int:
                for _, r in out[out["event_date"] == args.event_date].iterrows()}
     orfas = do_dia & ~t.apply(lambda r: _chave(r["fighter_a"], r["fighter_b"]) in validos,
                               axis=1)
-    if orfas.any():
-        for _, r in t[orfas].iterrows():
-            logger.info("template: removendo orfa %s x %s (nao esta no historico "
-                        "deste evento)", r["fighter_a"], r["fighter_b"])
+    for _, r in t[orfas].iterrows():
+        logger.info("template: removendo orfa %s x %s (nao esta no historico "
+                    "deste evento)", r["fighter_a"], r["fighter_b"])
+    renomear = do_dia & ~orfas & (t["event_name"] != titulo) if titulo else do_dia & False
+    if orfas.any() or renomear.any():
+        t.loc[renomear, "event_name"] = titulo
         gravar_atomico(config.ODDS_TEMPLATE_CSV, lambda tmp: t[~orfas].to_csv(tmp, index=False))
-        logger.info("Template: %d -> %d linhas.", len(t), int((~orfas).sum()))
+        logger.info("Template: %d -> %d linhas, %d titulo(s) alinhado(s).",
+                    len(t), int((~orfas).sum()), int(renomear.sum()))
     return 0
 
 
