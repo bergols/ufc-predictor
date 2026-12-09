@@ -1,14 +1,14 @@
 fighter_a,fighter_b,odds_a_decimal,odds_b_decimal,fonte,n_casas,ref_mediana,odds_a_tp,odds_b_tp,ref_tp_a,ref_tp_b,ref_tp
-Charles Oliveira,Diego Lopes,1.65,2.225,ambas,28,7375c65626f14338,1.68,2.1,dde71a3e7f759c69,3212b3ee429b3033,dde71a3e7f759c69
-Brandon Moreno,Charles Johnson,1.4,2.88,ambas,25,41cec2a7f3f30647,1.4,2.93,cec107ef9efb1b6b,712aea7416418016,cec107ef9efb1b6b
-King Green,Jared Gordon,1.4,2.94,ambas,23,1cca8074307f7e78,1.39,2.73,2a5388ed6bed1371,ba71da4836ea8580,2a5388ed6bed1371
-Kyler Phillips,Ethyn Ewing,3.2,1.34,ambas,25,ee647d33a4decab0,3.2,1.34,7624591919ed4f50,464bd19c2ae25a8b,7624591919ed4f50
-Chase Hooper,Chris Padilla,2.5,1.53,ambas,22,81cae86707604a79,2.72,1.39,7d72c3a7b000271b,ca420505945e2384,7d72c3a7b000271b
-Chris Gutierrez,Cody Haddon,3.6,1.29,ambas,25,43d870a4a42748d3,3.49,1.26,4bc841688bb2fe6f,5cc272907c945e0c,4bc841688bb2fe6f
-Quentin Pasley,Junior Tafa,1.27,3.64,ambas,25,ce9ebfc8172e354a,1.23,3.55,515128b51fb0c1e0,1bc16172b7af9c2e,515128b51fb0c1e0
-Jacqueline Cavalcanti,Michelle Montague,2.3,1.62,ambas,24,195ebba1f998db83,2.12,1.64,1e7d087750cf20a0,0758a1847ae1e01b,1e7d087750cf20a0
-Malcolm Wellmaker,John Yannis,1.62,2.255,ambas,24,c6a8fc921d4114f1,1.49,2.41,a2ae8d0a370e66c0,3215cbd2d2c80bdf,a2ae8d0a370e66c0
-Angela Hill,Shanelle Dyer,2.95,1.38,ambas,23,b6e9fbf29e5a6d7a,2.99,1.34,8f66eb170463a1c4,94481212a83d1d2f,8f66eb170463a1c4
-Roque Conceicao,Nilson Rojas,1.445,2.765,ambas,24,0922c0b06b997d80,1.4,2.65,022bf621e9ea937a,57146d7e824a2890,022bf621e9ea937a
-Damian Pinas,Christopher Ewert,1.1,6.725,so_api,26,c422cb064db4d2ee,,,,,
-Sergei Pavlovich,Alex Pereira,1.535,2.48,so_api,26,,1.48,2.51,35dd759c47808d48,7b24333c4fe61e54,35dd759c47808d48
+Charles Oliveira,Diego Lopes,1.65,2.225,ambas,28,6a294cef71fdf6fe,1.68,2.1,dde71a3e7f759c69,3212b3ee429b3033,dde71a3e7f759c69
+Alex Pereira,Sergei Pavlovich,2.48,1.535,ambas,26,a84023097d5fd967,2.51,1.48,9e67b015a9b86fd7,9c0c836adcd6d9ab,9e67b015a9b86fd7
+Brandon Moreno,Charles Johnson,1.4,2.88,ambas,25,ce62002ef396f820,1.4,2.93,cec107ef9efb1b6b,712aea7416418016,cec107ef9efb1b6b
+King Green,Jared Gordon,1.4,2.94,ambas,23,a138ee2b43d101dd,1.39,2.73,2a5388ed6bed1371,ba71da4836ea8580,2a5388ed6bed1371
+Damian Pinas,Chris Ewert,1.1,6.725,ambas,26,aa5974835cd2e11a,1.1,6.2,7c9282733a863d63,9172092df875ad15,7c9282733a863d63
+Kyler Phillips,Ethyn Ewing,3.2,1.34,ambas,25,7c5a3c1649f7e68d,3.2,1.34,7624591919ed4f50,464bd19c2ae25a8b,7624591919ed4f50
+Chase Hooper,Chris Padilla,2.5,1.53,ambas,22,64da20cc0a3cd1dd,2.72,1.39,7d72c3a7b000271b,ca420505945e2384,7d72c3a7b000271b
+Chris Gutierrez,Cody Haddon,3.6,1.29,ambas,25,70cc3165f85df850,3.49,1.26,4bc841688bb2fe6f,5cc272907c945e0c,4bc841688bb2fe6f
+Quentin Pasley,Junior Tafa,1.27,3.64,ambas,25,e67f18f5f198d372,1.23,3.55,515128b51fb0c1e0,1bc16172b7af9c2e,515128b51fb0c1e0
+Jacqueline Cavalcanti,Michelle Montague,2.3,1.62,ambas,24,55cfba101e541185,2.12,1.64,1e7d087750cf20a0,0758a1847ae1e01b,1e7d087750cf20a0
+Malcolm Wellmaker,John Yannis,1.62,2.255,ambas,24,bec66b36b866d654,1.49,2.41,a2ae8d0a370e66c0,3215cbd2d2c80bdf,a2ae8d0a370e66c0
+Angela Hill,Shanelle Dyer,2.95,1.38,ambas,23,7516f67024731410,2.99,1.34,8f66eb170463a1c4,94481212a83d1d2f,8f66eb170463a1c4
+Roque Conceicao,Nilson Rojas,1.445,2.765,ambas,24,08cabb1da836a97a,1.4,2.65,022bf621e9ea937a,57146d7e824a2890,022bf621e9ea937a
