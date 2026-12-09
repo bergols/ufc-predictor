@@ -122,3 +122,47 @@ class TestAplicar:
         depois = pd.read_csv(mundo.hist, dtype=str)
         mudou = ~((antes == depois) | (antes.isna() & depois.isna()))
         assert set(depois.columns[mudou.any()]) == {"event_name", "estado_resultado"}
+
+
+class TestDuplicataDeGrafia:
+    """12/12/2026: a API grafava "Christopher Ewert" e o UFCStats "Chris
+    Ewert". O primeiro registro saiu so_api, sem odd da casa; com o alias, a
+    re-publicacao criou a linha ambas. A reconciliacao mantem a ORIGINAL --
+    mas tem de levar junto a PROVA da odd e a marca de fonte, senao a luta
+    fica bloqueada no painel com a odd na linha."""
+
+    @pytest.fixture
+    def dup(self, tmp_path, monkeypatch):
+        hist, tmpl = tmp_path / "h.csv", tmp_path / "t.csv"
+        monkeypatch.setattr(config, "PREDICTION_HISTORY_CSV", hist)
+        monkeypatch.setattr(config, "ODDS_TEMPLATE_CSV", tmpl)
+        velha = _hist("UFC 335", "Damian Pinas", "Christopher Ewert", 0.6753)
+        velha.update({"event_date": "2026-12-12", "fonte_card": "so_api",
+                      "sharp_prob": 0.8907})
+        nova = _hist("UFC 335", "Damian Pinas", "Chris Ewert", 0.6753)
+        nova.update({"event_date": "2026-12-12", "fonte_card": "ambas",
+                     "sharp_prob": 0.8907, "odds_a_tp": 1.10, "odds_b_tp": 6.20,
+                     "ref_tp": "tp:1", "ref_tp_b": "tp:2"})
+        pd.DataFrame([velha, nova]).to_csv(hist, index=False)
+        pd.DataFrame([{"fight_id": np.nan, "event_name": "UFC 335",
+                       "event_date": "2026-12-12", "fighter_a": "Damian Pinas",
+                       "fighter_b": b, "odds_a_decimal": 1.1, "odds_b_decimal": 6.7,
+                       "actual_winner": np.nan}
+                      for b in ("Christopher Ewert", "Chris Ewert")]).to_csv(tmpl, index=False)
+        card = {"nome": "UFC 335", "data": "2026-12-12",
+                "lutas": [("Damian Pinas", "Chris Ewert")]}
+        assert rc._reconciliar_sob_trava(
+            Namespace(event_date="2026-12-12", aplicar=True), card) == 0
+        return pd.read_csv(hist), pd.read_csv(tmpl)
+
+    def test_fica_uma_linha_com_a_grafia_do_ufcstats(self, dup):
+        h, t = dup
+        assert list(zip(h.fighter_a, h.fighter_b)) == [("Damian Pinas", "Chris Ewert")]
+        assert list(t.fighter_b) == ["Chris Ewert"]
+
+    def test_odd_da_casa_vem_com_a_prova_e_a_marca_de_fonte(self, dup):
+        h, _ = dup
+        r = h.iloc[0]
+        assert (r.odds_a_tp, r.odds_b_tp) == (1.10, 6.20)
+        assert (r.ref_tp, r.ref_tp_b) == ("tp:1", "tp:2")
+        assert r.fonte_card == "ambas"

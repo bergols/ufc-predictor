@@ -222,10 +222,17 @@ def _reconciliar_sob_trava(args, ufc) -> int:
         if i_dup is None or i_dup == i_orig:
             continue
         manter, descartar = min(i_orig, i_dup), max(i_orig, i_dup)
+        # cada preco anda com a sua prova (ref_*): odd herdada sem a referencia
+        # e preco sem procedencia, e o painel bloqueia a luta (12/12, Ewert)
         for col in ("sharp_prob", "sharp_best_odd", "ev_sharp", "ev_sharp_tp",
-                    "odds_a_tp", "odds_b_tp", "close_prob", "close_best_odd", "clv"):
+                    "odds_a_tp", "odds_b_tp", "ref_tp", "ref_tp_b",
+                    "close_prob", "close_best_odd", "clv", "close_ref"):
             if pd.isna(out.at[manter, col]) and pd.notna(out.at[descartar, col]):
                 out.at[manter, col] = out.at[descartar, col]
+        # a duplicata so existe porque a OUTRA grafia casou nas duas fontes;
+        # resolvida, a luta esta no card do UFCStats e na API
+        if out.at[descartar, "fonte_card"] == "ambas":
+            out.at[manter, "fonte_card"] = "ambas"
         # adotar a grafia do UFCStats nao pode TROCAR os lados: model_prob_a
         # e do lado A, e inverter aqui faria a previsao descrever o
         # adversario. So renomeia quando a orientacao bate.

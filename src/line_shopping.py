@@ -156,6 +156,11 @@ APELIDOS_API = {
     # manteve "Matthieu Duclos", contra o MESMO Modestino Rodrigues em 05/12.
     # Sem o alias a luta saia duas vezes (so_ufcstats e so_api, lados invertidos).
     "Matthieu Letho-Duclos": "Matthieu Duclos",
+    # 08/12/2026, UFC 335 (12/12): conferidos no corpo 58fdb617012f9a62. A API
+    # grafa diferente do UFCStats contra os MESMOS adversarios; sem o alias
+    # as duas lutas sairam so_api e Pavlovich x Pereira com cotacao bloqueada.
+    "Sergei Pavlovich": "Sergey Pavlovich",
+    "Chris Ewert": "Christopher Ewert",
 }
 
 

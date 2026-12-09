@@ -223,6 +223,8 @@ class TestNomesDoEnsaioReal:
         ("Marco Tulio", "Marco Tulio Silva"),
         ("Mahammadali Osmanli", "Mehemmedeli Osmanli"),
         ("Matthieu Letho-Duclos", "Matthieu Duclos"),
+        ("Sergei Pavlovich", "Sergey Pavlovich"),
+        ("Chris Ewert", "Christopher Ewert"),
     ])
     def test_alias_confirmado_preserva_o_outro_lado(self, nosso, fonte):
         c = cs.casar(nosso, "Oponente", [_ev("e1", DATA, fonte, "Oponente")],
