@@ -29,6 +29,7 @@ Nenhuma previsao e tocada: este modulo so preenche as duas colunas novas.
 from __future__ import annotations
 
 import logging
+from datetime import date
 
 import numpy as np
 import pandas as pd
@@ -101,13 +102,27 @@ def resolver(fighter_a: str, fighter_b: str, event_date: str,
     return uid, estado, (UID_EXATO if exato else UID_FUZZY)
 
 
+# Estados que o resolver pode devolver e que ENCERRAM um `aguardando`.
+_RESOLVIDOS = (VENCEDOR, EMPATE_NC, NAO_ACONTECEU)
+
+
+def _passou(event_date, hoje) -> bool:
+    d = pd.to_datetime(event_date, errors="coerce")
+    return bool(pd.notna(d) and d.date() < (hoje or date.today()))
+
+
 def preencher(history_df: pd.DataFrame,
-              fights_df: pd.DataFrame | None = None) -> pd.DataFrame:
+              fights_df: pd.DataFrame | None = None,
+              hoje: date | None = None) -> pd.DataFrame:
     """
     Copia do historico com `fight_uid` e `estado_resultado` preenchidos.
 
     Nao sobrescreve valor ja presente: uma vez resolvida, a identidade da
-    linha nao muda. Nenhuma outra coluna e tocada.
+    linha nao muda. Unica excecao: `estado_resultado == "aguardando"` de
+    evento ja passado (event_date < hoje) e re-resolvido, e so vira
+    `vencedor`, `empate_ou_nc` ou `nao_aconteceu`. Se a base ainda nao tem o
+    evento (`aguardando`) ou o caso e ambiguo (`desconhecido`), nada muda.
+    Nenhuma outra coluna e tocada.
     """
     if fights_df is None:
         fights_df = pd.read_csv(config.RAW_FIGHTS_CSV,
@@ -136,7 +151,11 @@ def preencher(history_df: pd.DataFrame,
     for i, r in out.iterrows():
         se_tem = pd.notna(r.get("actual_winner"))
         precisa_uid = pd.isna(r.get("fight_uid"))
-        precisa_estado = pd.isna(r.get("estado_resultado"))
+        atual = r.get("estado_resultado")
+        vazio_estado = pd.isna(atual)
+        reabre = (not vazio_estado and atual == AGUARDANDO
+                  and _passou(r.get("event_date"), hoje))
+        precisa_estado = vazio_estado or reabre
         # linha que ja tem id mas nao tem ORIGEM precisa ser reconferida:
         # sem a origem nao da para saber se aquele id veio de casamento
         # literal ou por similaridade
@@ -155,7 +174,7 @@ def preencher(history_df: pd.DataFrame,
             n_uid += 1
         elif precisa_origem and origem:
             out.at[i, "uid_origem"] = origem
-        if precisa_estado:
+        if precisa_estado and (vazio_estado or estado in _RESOLVIDOS):
             out.at[i, "estado_resultado"] = estado
             n_estado += 1
 
@@ -282,7 +301,7 @@ def preencher_event_uid(history_df: pd.DataFrame,
 _COLUNAS_IDENTIDADE = ("event_uid", "fight_uid", "uid_origem", "estado_resultado")
 
 
-def gravar_identidade(datas, history_csv=None) -> int:
+def gravar_identidade(datas, history_csv=None, hoje: date | None = None) -> int:
     """
     Grava no historico a identidade (event_uid, fight_uid, uid_origem e
     estado_resultado) das linhas das `datas` pedidas, a partir da base.
@@ -291,7 +310,13 @@ def gravar_identidade(datas, history_csv=None) -> int:
     evento com vencedor e deixava a linha sem ID, e so a suite acusava,
     semanas depois. Restrito as datas fechadas (o resto do historico nao e
     tocado) e so preenche celula vazia -- identidade resolvida nao muda.
+    Unica excecao: `estado_resultado` = `aguardando` de evento passado vira
+    `vencedor`/`empate_ou_nc`/`nao_aconteceu` quando a base resolve (NC e
+    empate nunca saiam de `aguardando`). Nenhum outro estado e sobrescrito.
     Devolve quantas celulas gravou; 0 nao reescreve o arquivo.
+
+    Uso avulso (o ciclo so chama para datas que fechou agora):
+    python -c "from src.identidade import gravar_identidade; print(gravar_identidade(['2026-11-14','2026-12-12']))"
     """
     from pathlib import Path
 
@@ -307,11 +332,16 @@ def gravar_identidade(datas, history_csv=None) -> int:
         mask = df["event_date"].astype(str).str[:10].isin(alvo)
         if not mask.any():
             return 0
-        novo = preencher_event_uid(preencher(df[mask]))
+        novo = preencher_event_uid(preencher(df[mask], hoje=hoje))
         n = 0
         for col in _COLUNAS_IDENTIDADE:
             df[col] = df[col].astype("object")
             vazio = df.loc[mask, col].isna() & novo[col].notna()
+            if col == "estado_resultado":
+                # aguardando de evento passado -> estado resolvido (o
+                # preencher so devolve isso quando a base prova)
+                vazio |= ((df.loc[mask, col] == AGUARDANDO)
+                          & novo[col].isin(_RESOLVIDOS))
             idx = vazio[vazio].index
             df.loc[idx, col] = novo.loc[idx, col]
             n += len(idx)

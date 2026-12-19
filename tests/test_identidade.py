@@ -305,3 +305,104 @@ class TestEventUid:
         assert set(sem["event_date"].astype(str)) - na_base == \
             set(sem["event_date"].astype(str)), \
             "ha linha sem event_uid cujo evento JA esta na base"
+
+
+# ---- aguardando de evento passado e re-resolvivel ---------------------------
+from datetime import date as _date  # noqa: E402
+
+from src.identidade import RETIRADO_DO_CARD, gravar_identidade  # noqa: E402
+from src.prediction_history import HISTORY_COLUMNS  # noqa: E402
+
+_HOJE = _date(2030, 1, 1)
+UID = "ufcstats_exato"
+
+
+def _arquivos(tmp_path, monkeypatch, estados, data=DATA, base_linhas=None):
+    """Historico real em tmp_path (uma linha por estado) + fights.csv."""
+    linhas = []
+    for k, (est, w) in enumerate(estados):
+        r = {c: np.nan for c in HISTORY_COLUMNS}
+        com_id = est != "aguardando"
+        r.update(event_name="UFC X", event_date=data, fighter_a=f"A{k}",
+                 fighter_b=f"B{k}", actual_winner=w, estado_resultado=est,
+                 fight_uid=(f"u{k}" if com_id else np.nan),
+                 uid_origem=(UID if com_id else np.nan))
+        linhas.append(r)
+    h = tmp_path / "hist.csv"
+    pd.DataFrame(linhas, columns=HISTORY_COLUMNS).to_csv(h, index=False)
+    b = pd.DataFrame(base_linhas or [], columns=["fight_url", "event_url",
+                                                 "event_date", "fighter_1",
+                                                 "fighter_2", "winner"])
+    f = tmp_path / "fights.csv"
+    b.to_csv(f, index=False)
+    monkeypatch.setattr(config, "RAW_FIGHTS_CSV", f)
+    return h
+
+
+def _bl(k, w=np.nan, d=DATA):
+    return (f"u{k}", "ev1", d, f"A{k}", f"B{k}", w)
+
+
+def test_aguardando_passado_sem_vencedor_vira_empate_nc(tmp_path, monkeypatch):
+    h = _arquivos(tmp_path, monkeypatch, [("aguardando", np.nan), ("vencedor", "A1")],
+                  base_linhas=[_bl(0), _bl(1, "A1")])
+    antes = pd.read_csv(h, dtype=str)
+    assert gravar_identidade([DATA], h, hoje=_HOJE) >= 1
+    depois = pd.read_csv(h, dtype=str)
+    assert depois.loc[0, "estado_resultado"] == EMPATE_NC
+    assert depois.loc[0, "fight_uid"] == "u0"
+    # fora das colunas de identidade, tudo igual; linha 1 inteira igual
+    ident = ["estado_resultado", "fight_uid", "uid_origem", "event_uid"]
+    pd.testing.assert_frame_equal(antes.drop(columns=ident), depois.drop(columns=ident))
+    assert antes.loc[1].equals(depois.loc[1]) or \
+        antes.loc[1].drop("event_uid").equals(depois.loc[1].drop("event_uid"))
+    # segunda execucao: 0 e arquivo intacto
+    bytes_ = h.read_bytes()
+    assert gravar_identidade([DATA], h, hoje=_HOJE) == 0
+    assert h.read_bytes() == bytes_
+
+
+def test_aguardando_par_ausente_em_evento_na_base_vira_nao_aconteceu(tmp_path, monkeypatch):
+    h = _arquivos(tmp_path, monkeypatch, [("aguardando", np.nan)],
+                  base_linhas=[("x", "ev1", DATA, "Z", "W", "Z")])
+    gravar_identidade([DATA], h, hoje=_HOJE)
+    assert pd.read_csv(h).loc[0, "estado_resultado"] == NAO_ACONTECEU
+
+
+def test_aguardando_evento_fora_da_base_continua(tmp_path, monkeypatch):
+    h = _arquivos(tmp_path, monkeypatch, [("aguardando", np.nan)], base_linhas=[])
+    b = h.read_bytes()
+    assert gravar_identidade([DATA], h, hoje=_HOJE) == 0
+    assert h.read_bytes() == b
+
+
+def test_aguardando_de_evento_futuro_continua(tmp_path, monkeypatch):
+    h = _arquivos(tmp_path, monkeypatch, [("aguardando", np.nan)], data="2040-01-01",
+                  base_linhas=[_bl(0, d="2040-01-01")])
+    gravar_identidade(["2040-01-01"], h, hoje=_HOJE)
+    assert pd.read_csv(h).loc[0, "estado_resultado"] == AGUARDANDO
+
+
+def test_outros_estados_nunca_mudam(tmp_path, monkeypatch):
+    estados = [(VENCEDOR, "A0"), (RETIRADO_DO_CARD, np.nan),
+               (DESCONHECIDO, np.nan), (EMPATE_NC, np.nan)]
+    h = _arquivos(tmp_path, monkeypatch, estados,
+                  base_linhas=[_bl(0), _bl(1, "A1"), _bl(3, "A3")])
+    gravar_identidade([DATA], h, hoje=_HOJE)
+    assert list(pd.read_csv(h)["estado_resultado"]) == [
+        VENCEDOR, RETIRADO_DO_CARD, DESCONHECIDO, EMPATE_NC]
+
+
+def test_aguardando_com_actual_winner_vale_vencedor(tmp_path, monkeypatch):
+    h = _arquivos(tmp_path, monkeypatch, [("aguardando", "A0")], base_linhas=[_bl(0, "A0")])
+    gravar_identidade([DATA], h, hoje=_HOJE)
+    assert pd.read_csv(h).loc[0, "estado_resultado"] == VENCEDOR
+
+
+def test_preencher_aguardando_ambiguo_nao_muda():
+    b = _base([("f1", "Ana Souza", "Bia Lima", "Ana Souza"),
+               ("f2", "Ana Souza", "Bia Lima", "Bia Lima")])
+    h = _hist([(DATA, "Ana Souza", "Bia Lima", np.nan)])
+    h["estado_resultado"] = AGUARDANDO
+    out = preencher(h, b, hoje=_HOJE)
+    assert out.loc[0, "estado_resultado"] == AGUARDANDO
